@@ -17,6 +17,14 @@ O projeto utiliza **A APi que se encontra no git**  **[Git](https://github.com/r
 
 Para iniciar a API devemos executar
 
+A comunicação entre os containers é feito pela rece **credito-net** então devemos cria-la
+
+```bash
+docker network create credito-net
+```
+
+Então fazemos o build do projeto
+
 ```bash
 docker compose build --no-cache
 ```
@@ -31,6 +39,7 @@ Isso irá subir:
 * Aplicação JAVA
 * Broker Kafka
 * Kafka UI (para inspeção de mensagens)
+* Rede para comunicação back front
 
 ---
 
@@ -39,12 +48,6 @@ Isso irá subir:
 Com os serviços já em execução:
 
 Podemos iniciar o projeto rodando o comando do docker, o que sobe a aplicação em um container na porta 4200
-
-A comunicação entre os containers é feito pela rece **credito-net**
-
-```bash
-docker network create credito-net
-```
 
 Então com a rede criada, devemos criar o container
 
