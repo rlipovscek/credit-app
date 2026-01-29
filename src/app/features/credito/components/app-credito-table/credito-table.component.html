@@ -1,0 +1,81 @@
+<div class="hidden md:block overflow-auto rounded-lg border bg-neutral-white shadow-md">
+  <table class="min-w-[980px] w-full text-sm text-neutral-700">
+
+    <thead class="bg-neutral-100 border-b">
+      <tr class="text-left text-neutral-900">
+        <th class="px-space-4 py-space-3 font-semibold">Crédito</th>
+        <th class="px-space-4 py-space-3 font-semibold">NFS-e</th>
+        <th class="px-space-4 py-space-3 font-semibold">Constituição</th>
+        <th class="px-space-4 py-space-3 font-semibold">Tipo</th>
+        <th class="px-space-4 py-space-3 font-semibold">Simples</th>
+        <th class="px-space-4 py-space-3 font-semibold text-right">ISSQN</th>
+        <th class="px-space-4 py-space-3 font-semibold text-right">Alíquota</th>
+        <th class="px-space-4 py-space-3 font-semibold text-right">Faturado</th>
+        <th class="px-space-4 py-space-3 font-semibold text-right">Dedução</th>
+        <th class="px-space-4 py-space-3 font-semibold text-right">Base</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr
+        *ngFor="let c of creditos"
+        class="border-t hover:bg-neutral-100 transition duration-fast"
+      >
+        <td class="px-space-4 py-space-3">{{ c.numeroCredito }}</td>
+        <td class="px-space-4 py-space-3">{{ c.numeroNfse }}</td>
+        <td class="px-space-4 py-space-3">{{ c.dataConstituicao }}</td>
+        <td class="px-space-4 py-space-3">{{ c.tipoCredito }}</td>
+        <td class="px-space-4 py-space-3">{{ c.simplesNacional }}</td>
+        <td class="px-space-4 py-space-3 text-right">{{ c.valorIssqn | number:'1.2-2' }}</td>
+        <td class="px-space-4 py-space-3 text-right">{{ c.aliquota | number:'1.2-2' }}</td>
+        <td class="px-space-4 py-space-3 text-right">{{ c.valorFaturado | number:'1.2-2' }}</td>
+        <td class="px-space-4 py-space-3 text-right">{{ c.valorDeducao | number:'1.2-2' }}</td>
+        <td class="px-space-4 py-space-3 text-right">{{ c.baseCalculo | number:'1.2-2' }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="md:hidden space-y-space-3">
+  <div
+    *ngFor="let c of creditos"
+    class="rounded-lg border bg-neutral-white p-space-4 shadow-sm"
+  >
+    <div class="flex items-center justify-between">
+      <div class="text-sm font-semibold text-neutral-900">
+        Crédito: {{ c.numeroCredito }}
+      </div>
+      <div class="text-xs text-neutral-700">
+        NFS-e: {{ c.numeroNfse }}
+      </div>
+    </div>
+
+    <div class="mt-space-3 grid grid-cols-2 gap-space-2 text-xs text-neutral-700">
+      <div><span class="text-neutral-400">Data:</span> {{ c.dataConstituicao }}</div>
+      <div><span class="text-neutral-400">Tipo:</span> {{ c.tipoCredito }}</div>
+      <div><span class="text-neutral-400">Simples:</span> {{ c.simplesNacional }}</div>
+      <div><span class="text-neutral-400">Alíquota:</span> {{ c.aliquota | number:'1.2-2' }}</div>
+
+      <div class="col-span-2">
+        <span class="text-neutral-400">ISSQN:</span>
+        {{ c.valorIssqn | number:'1.2-2' }}
+      </div>
+
+      <div class="col-span-2">
+        <span class="text-neutral-400">Faturado:</span>
+        {{ c.valorFaturado | number:'1.2-2' }}
+      </div>
+
+      <div class="col-span-2">
+        <span class="text-neutral-400">Dedução:</span>
+        {{ c.valorDeducao | number:'1.2-2' }}
+      </div>
+
+      <div class="col-span-2">
+        <span class="text-neutral-400">Base:</span>
+        {{ c.baseCalculo | number:'1.2-2' }}
+      </div>
+    </div>
+  </div>
+</div>
+

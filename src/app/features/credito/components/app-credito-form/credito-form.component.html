@@ -1,0 +1,64 @@
+<form
+  class="space-y-space-4"
+  [formGroup]="form"
+  (ngSubmit)="onSubmit()"
+>
+  <div class="flex flex-col gap-space-3 sm:flex-row sm:items-end">
+
+    <!-- Tipo -->
+    <div class="w-full sm:w-56">
+      <label class="block text-sm font-medium text-neutral-900 mb-space-1">
+        Tipo de consulta
+      </label>
+
+      <select
+        class="w-full rounded-md border px-space-3 py-space-2 bg-neutral-white text-neutral-700
+               outline-none focus:outline-brand transition duration-fast"
+        formControlName="type"
+      >
+        <option value="NFSE">NFS-e</option>
+        <option value="CREDITO">Número do crédito</option>
+      </select>
+    </div>
+
+    <!-- Valor -->
+    <div class="flex-1">
+      <label class="block text-sm font-medium text-neutral-900 mb-space-1">
+        {{ form.value.type === 'NFSE' ? 'Número da NFS-e' : 'Número do crédito' }}
+      </label>
+
+      <input
+        type="text"
+        inputmode="numeric"
+        autocomplete="off"
+        class="w-full rounded-md border px-space-3 py-space-2 bg-neutral-white text-neutral-700
+               outline-none focus:outline-brand transition duration-fast"
+        formControlName="value"
+        placeholder="Somente números"
+        (input)="sanitizeDigits()"
+      />
+
+      <p
+        *ngIf="form.touched && form.invalid"
+        class="mt-space-1 text-xs text-state-error"
+      >
+        Informe um número válido.
+      </p>
+    </div>
+
+    <!-- Botão -->
+    <div class="sm:w-40">
+      <button
+        type="submit"
+        class="w-full rounded-md border px-space-4 py-space-2 font-medium
+               bg-brand-primary text-neutral-white shadow-sm
+               hover:opacity-95 transition duration-fast
+               disabled:opacity-40 disabled:cursor-not-allowed"
+        [disabled]="form.invalid"
+      >
+        Consultar
+      </button>
+    </div>
+
+  </div>
+</form>

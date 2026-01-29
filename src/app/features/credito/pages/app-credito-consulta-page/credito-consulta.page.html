@@ -1,0 +1,54 @@
+<div class="mx-auto max-w-6xl p-space-6 space-y-space-6 bg-neutral-white">
+
+  <!-- Header -->
+  <header class="space-y-space-1 bg-brand-primary text-neutral-white p-space-4 rounded-lg">
+    <h1 class="font-heading text-xl font-semibold">
+      Consulta de Créditos
+    </h1>
+
+    <p class="text-sm text-neutral-white/80">
+      Busque por número da NFS-e ou número do crédito e visualize os dados retornados pela API.
+    </p>
+  </header>
+
+  <!-- Form -->
+  <section class="rounded-lg border p-space-4 bg-neutral-100">
+    <app-credito-form (search)="onSearch($event)"></app-credito-form>
+  </section>
+
+  <!-- Results -->
+  <section class="space-y-space-3">
+
+    <!-- Loading -->
+    <div
+      *ngIf="loading"
+      class="rounded-md border p-space-4 text-sm shadow-sm bg-neutral-100 text-neutral-700"
+    >
+      Carregando...
+    </div>
+
+    <!-- Error -->
+    <div
+      *ngIf="errorMessage"
+      class="rounded-md border p-space-4 text-sm shadow-sm bg-neutral-100 text-state-error"
+    >
+      {{ errorMessage }}
+    </div>
+
+    <!-- Empty -->
+    <div
+      *ngIf="!loading && !errorMessage && creditos.length === 0"
+      class="rounded-lg border p-space-5 text-sm shadow-sm bg-neutral-100 text-neutral-700"
+    >
+      Nenhum resultado para exibir. Faça uma consulta acima.
+    </div>
+
+    <!-- Table -->
+    <app-credito-table
+      *ngIf="!loading && !errorMessage && creditos.length > 0"
+      [creditos]="creditos"
+      class="block rounded-lg shadow-md"
+    ></app-credito-table>
+
+  </section>
+</div>
