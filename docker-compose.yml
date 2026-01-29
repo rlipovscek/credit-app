@@ -1,0 +1,14 @@
+version: "3.9"
+
+services:
+  credito-front:
+    build: .
+    ports:
+      - "4200:80"
+    restart: unless-stopped
+    networks:
+      - credito-net
+
+networks:
+  credito-net:
+     external: true

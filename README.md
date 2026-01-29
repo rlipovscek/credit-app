@@ -1,59 +1,74 @@
-# CreditoApp
+# CreditoApp – Desafio Técnico
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.2.
+## Visão Geral
+Este projeto consiste em uma **SPA** desenvolvida em **Angular** para consulta de **Uma api de Crédito**.
+Permite buscar créditos pelo **número da NFS-e** ou pelo **número do crédito**, retornando informações fiscais e financeiras.
 
-## Development server
+O objetivo é demonstrar boas práticas de desenvolvimento, organização de código e uso de tecnologias atuais.
 
-To start a local development server, run:
+---
 
-```bash
-ng serve
-```
+## Executando o projeto
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### 1. Subir dependências (PostgreSQL + Kafka)
 
-## Code scaffolding
+O projeto utiliza **A APi que se encontra no git**  **[Git](https://github.com/rlipovscek/credit-api)** e deve ser rodada via Docker.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Para iniciar a API devemos executar
 
 ```bash
-ng generate --help
+docker compose build --no-cache
 ```
-
-## Building
-
-To build the project run:
 
 ```bash
-ng build
+docker compose up -d
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Isso irá subir:
 
-## Running unit tests
+* Banco de dados PostgreSQL
+* Aplicação JAVA
+* Broker Kafka
+* Kafka UI (para inspeção de mensagens)
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+---
+
+### 2. Iniciar a aplicação Angular
+
+Com os serviços já em execução:
+
+Podemos iniciar o projeto rodando o comando do docker, o que sobe a aplicação em um container na porta 4200
+
+A comunicação entre os containers é feito pela rece **credito-net**
 
 ```bash
-ng test
+docker network create credito-net
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+Então com a rede criada, devemos criar o container
 
 ```bash
-ng e2e
+docker compose up --build -d
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
 
-## Additional Resources
+Ou
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Inicie a aplicação utilizando o profile **dev**:
+
+```bash
+npm run start:local
+```
+
+que também pode ser iniciado pelo comando
+
+```bash
+ng serve --proxy-config proxy.conf.json
+```
+
+A aplicação estará disponível em:
+
+```url
+http://localhost:4200/creditos
+```
